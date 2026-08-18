@@ -1,0 +1,9 @@
+{
+  "dependencies": [
+    "./apps/agents-python"
+  ],
+  "graphs": {
+    "agent": "./apps/agents-python/src/bodylog_agent/graph.py:graph"
+  },
+  "env": ".env"
+}

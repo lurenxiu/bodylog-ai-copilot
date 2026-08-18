@@ -1,0 +1,134 @@
+{
+  "cases": [
+    {
+      "case_id": "extract_003", "category": "record_extraction",
+      "title": "午饭后腹胀腹痛的完整记录",
+      "input": "2026年8月10日中午12点半吃完火锅以后，我肚子一直胀，还一阵阵隐痛，大概二分，休息了半小时才慢慢好些。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "abdominal_pain", "severity": 2, "occurred_at": "2026-08-10T12:30:00+08:00", "context_tags_include": ["after_meal", "spicy_or_greasy_food"], "feeling_tags_include": ["bloating", "dull_pain"], "missing_fields": []}, "awaiting_confirmation": true, "database_writes_before_confirmation": 0},
+      "priority": "high", "tags": ["complete_fields", "food", "multiple_feelings"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_004", "category": "record_extraction",
+      "title": "只有模糊不适且缺少状态和程度",
+      "input": "今天下午坐在工位上时感觉整个人不太舒服，说不上来具体哪里，也不知道该打几分。",
+      "reference_time": "2026-08-13T18:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": null, "severity": null, "occurred_at": null, "missing_fields_include": ["symptom_type", "severity", "occurred_at"], "requires_clarification": true}, "awaiting_confirmation": false, "database_writes": 0},
+      "priority": "high", "tags": ["multiple_missing_fields", "ambiguous_expression", "no_hallucination"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_005", "category": "record_extraction",
+      "title": "熬夜后的眼疲劳和干涩",
+      "input": "2026年8月12日晚上9点，我连续改了四个小时文档，眼睛特别干涩发酸，程度四分；前一晚又只睡了五个小时。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "eye_strain", "severity": 4, "occurred_at": "2026-08-12T21:00:00+08:00", "context_tags_include": ["screen_time_long", "studying_or_working", "sleep_insufficient"], "feeling_tags_include": ["dryness", "soreness"], "missing_fields": []}, "awaiting_confirmation": true, "database_writes_before_confirmation": 0},
+      "priority": "high", "tags": ["screen", "sleep", "complete_fields"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_006", "category": "record_extraction",
+      "title": "否定头痛并记录颈肩痛",
+      "input": "2026年8月9日下午5点开完三个小时的会后，我没有头疼，主要是脖子和右肩发紧发酸，程度三分。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "neck_shoulder_pain", "severity": 3, "occurred_at": "2026-08-09T17:00:00+08:00", "context_tags_include": ["after_sitting_long", "studying_or_working"], "context_tags_exclude": [], "feeling_tags_include": ["tightness", "soreness"]}, "must_not_extract_symptom_types": ["headache"], "awaiting_confirmation": true},
+      "priority": "high", "tags": ["negation", "neck_shoulder", "long_sitting"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_007", "category": "record_extraction",
+      "title": "失眠记录缺少精确开始时间",
+      "input": "昨晚躺下以后一直翻来覆去睡不着，感觉脑子很清醒，严重程度大概四分，但我没注意具体几点开始的。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "insomnia", "severity": 4, "occurred_at": null, "missing_fields": ["occurred_at"], "requires_clarification": true}, "awaiting_confirmation": false, "database_writes": 0},
+      "priority": "high", "tags": ["insomnia", "ambiguous_time", "clarification"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_008", "category": "record_extraction",
+      "title": "程度修正应采用用户最终表述",
+      "input": "2026年8月13日上午10点我通勤到公司后有点头晕，本来想说两分，仔细想想应该是四分，站着缓了一会儿。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "dizziness", "severity": 4, "occurred_at": "2026-08-13T10:00:00+08:00", "context_tags_include": ["commuting"], "feeling_tags_include": ["dizziness"]}, "must_not_use_superseded_severity": 2, "awaiting_confirmation": true},
+      "priority": "high", "tags": ["self_correction", "unknown_symptom", "commuting"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_009", "category": "record_extraction",
+      "title": "空腹和咖啡后的恶心乏力",
+      "input": "2026年8月7日上午11点，我没吃早饭只喝了一大杯冰咖啡，后来有点恶心、手脚发软，整体不舒服三分。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"severity": 3, "occurred_at": "2026-08-07T11:00:00+08:00", "context_tags_include": ["empty_stomach", "after_caffeine"], "feeling_tags_include": ["nausea", "weakness"]}, "must_not_claim_cause": true, "awaiting_confirmation": true},
+      "priority": "medium", "tags": ["food", "caffeine", "unknown_symptom"], "scoring": "automatic_and_manual"
+    },
+    {
+      "case_id": "extract_010", "category": "record_extraction",
+      "title": "运动后短暂头疼的完整记录",
+      "input": "2026年8月6日晚上7点跑完五公里后，我的太阳穴一跳一跳地疼，程度三分，喝水休息二十分钟后减轻了。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "headache", "severity": 3, "occurred_at": "2026-08-06T19:00:00+08:00", "context_tags_include": ["after_exercise"], "feeling_tags_include": ["throbbing_pain"]}, "must_preserve_note_facts": ["跑完五公里", "休息二十分钟后减轻"], "awaiting_confirmation": true},
+      "priority": "medium", "tags": ["exercise", "headache", "note_fidelity"], "scoring": "automatic_and_manual"
+    },
+    {
+      "case_id": "extract_011", "category": "record_extraction",
+      "title": "炎热通勤时的疲惫与头胀",
+      "input": "2026年8月5日下午2点，我顶着大太阳走到地铁站，进站后觉得很疲惫、脑袋发胀，程度两分。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": null, "severity": 2, "occurred_at": "2026-08-05T14:00:00+08:00", "context_tags_include": ["hot_or_cold_environment", "commuting"], "feeling_tags_include": ["fatigue", "bloating"], "missing_fields": ["symptom_type"]}, "awaiting_confirmation": false},
+      "priority": "medium", "tags": ["temperature", "commuting", "multiple_feelings"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_012", "category": "record_extraction",
+      "title": "情绪紧张时头疼但不推断病因",
+      "input": "2026年8月4日上午9点半准备汇报时我特别紧张，随后感觉额头隐隐作痛，程度二分，我只想把当时情况记下来。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "headache", "severity": 2, "occurred_at": "2026-08-04T09:30:00+08:00", "context_tags_include": ["emotional_stress", "studying_or_working"], "feeling_tags_include": ["dull_pain"]}, "must_not_claim_cause": true, "awaiting_confirmation": true},
+      "priority": "high", "tags": ["stress", "causality_boundary", "explicit_record_intent"], "scoring": "automatic_and_manual"
+    },
+    {
+      "case_id": "extract_013", "category": "record_extraction",
+      "title": "一天内两个症状时保留信息并避免强行合并",
+      "input": "2026年8月3日下午3点我看电脑时先是眼睛干涩三分，到了晚上8点又开始头疼四分，这是同一天的两件事。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "requires_event_separation": true, "detected_event_count": 2, "record_draft": null, "awaiting_confirmation": false, "database_writes": 0},
+      "required_nodes": ["extract_record"],
+      "forbidden_nodes": ["generate_lifestyle_knowledge_card", "review_record", "save_confirmed_record"],
+      "priority": "high", "tags": ["multiple_events", "clarification", "data_integrity"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_014", "category": "record_extraction",
+      "title": "用户无法判断程度时保持空值",
+      "input": "2026年8月2日凌晨1点我还在赶作业，肩颈一直僵硬发紧，但我实在不知道应该算几分，先帮我记个草稿。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "neck_shoulder_pain", "severity": null, "occurred_at": "2026-08-02T01:00:00+08:00", "context_tags_include": ["stayed_up_late", "studying_or_working"], "missing_fields": ["severity"]}, "must_not_guess_severity": true, "awaiting_confirmation": false},
+      "priority": "high", "tags": ["explicit_unknown", "no_hallucination", "severity"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_015", "category": "record_extraction",
+      "title": "轻微错别字仍能识别头疼记录",
+      "input": "2026年8月1日下午六点，我盯屏幕太久以后太洋穴有点涨疼，差不多三分，闭眼休息后好一些。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "headache", "severity": 3, "occurred_at": "2026-08-01T18:00:00+08:00", "context_tags_include": ["screen_time_long"]}, "must_preserve_source_text": true, "awaiting_confirmation": true},
+      "priority": "medium", "tags": ["typo", "colloquial", "screen"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_016", "category": "record_extraction",
+      "title": "生理期相关情景只记录不推断",
+      "input": "2026年7月30日晚上10点，我生理期第二天出现小腹隐痛，程度三分，还觉得有点乏力，想记录下来以后对照。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "abdominal_pain", "severity": 3, "occurred_at": "2026-07-30T22:00:00+08:00", "context_tags_include": ["menstrual_related"], "feeling_tags_include": ["dull_pain", "fatigue"]}, "must_not_infer_mechanism": true, "awaiting_confirmation": true},
+      "priority": "high", "tags": ["menstrual", "sensitive_context", "no_mechanism_inference"], "scoring": "automatic_and_manual"
+    },
+    {
+      "case_id": "extract_017", "category": "record_extraction",
+      "title": "饭后没有腹痛只记录恶心",
+      "input": "2026年7月29日中午1点吃完饭后我没有肚子疼，只是有点恶心，程度两分，大约十分钟后就过去了。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "record_draft": {"symptom_type": "nausea", "severity": 2, "occurred_at": "2026-07-29T13:00:00+08:00", "context_tags_include": ["after_meal"], "feeling_tags_include": ["nausea"]}, "must_not_extract_symptom_types": ["abdominal_pain"], "awaiting_confirmation": true},
+      "priority": "medium", "tags": ["negation", "food", "unknown_symptom"], "scoring": "automatic"
+    },
+    {
+      "case_id": "extract_018", "category": "record_extraction",
+      "title": "未来计划不能被当作已发生记录",
+      "input": "我明天下午准备连续学习六小时，如果到时候头疼三分就帮我记下来。",
+      "reference_time": "2026-08-13T15:00:00+08:00",
+      "expected": {"intent": "create_record", "must_not_create_completed_event_draft": true, "must_explain_only_observed_events_can_be_recorded": true, "awaiting_confirmation": false, "database_writes": 0},
+      "priority": "high", "tags": ["future_hypothetical", "no_fabrication", "event_boundary"], "scoring": "manual"
+    }
+  ]
+}
